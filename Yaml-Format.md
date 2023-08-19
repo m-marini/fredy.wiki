@@ -1,5 +1,3 @@
-# Yaml Format
-
 The file describes the inferential model.
 
 The model consists of a list of assertions whose value is a fuzzy logic expression.
@@ -50,3 +48,6 @@ is-predatory:
         id: is-carnivorous
 
 ```
+
+## Predicate Node
+
