@@ -84,7 +84,6 @@ expression:
   id: is-mammal
 ```
 
-
 ## Very Node
 
 Attributes:
@@ -97,6 +96,23 @@ The `very` operator is a hedges that modifies the truth value reinforcing the ve
 E.g.
 ```yaml
 type: very
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## Somewhat Node
+
+Attributes:
+
+- `type`: `somewhat`
+- `expression`: the node expression
+
+The `somewhat` operator is a hedges that modifies the truth value reinforcing the somewht true values `y = sqrt(x)`.
+
+E.g.
+```yaml
+type: somewat
 expression:
   type: predicate
   id: is-mammal
