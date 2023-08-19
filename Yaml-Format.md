@@ -74,7 +74,7 @@ Attributes:
 - `type`: `not`
 - `expression`: the node expression
 
-The `not` operator returns the negation of the operand `(1 - x)`
+The `not` operator returns the negation of the operand `y = 1 - x`
 
 E.g.
 ```yaml
@@ -83,3 +83,22 @@ expression:
   type: predicate
   id: is-mammal
 ```
+
+
+## Very Node
+
+Attributes:
+
+- `type`: `very`
+- `expression`: the node expression
+
+The `very` operator is a hedges that modifies the truth value reinforcing the very true values `y = x^2`.
+
+E.g.
+```yaml
+type: very
+expression:
+  type: predicate
+  id: is-mammal
+```
+
