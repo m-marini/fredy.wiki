@@ -1,6 +1,6 @@
 ### Install Fredy application
 
-The latest available release is `fredy-swing-1.1.1`
+The latest available release is `2.0.0`
 
 To install the application:
 
@@ -11,12 +11,12 @@ To install the application:
 
 **NOTES**
 
-To run the application you need the Java Runtime Environment 1.7 installed.
-
-You can install it from http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html
+To run the application you need the Java Runtime Environment 11 installed.
 
 ### Downloads
 
+* [`fredy-swing-2.0.0-bin.tar.gz`](https://github.com/m-marini/fredy/releases/download/v2.0.0/fredy-swing-2.0.0-bin.tar.gz)
+* [`fredy-swing-2.0.0-bin.zip`](https://github.com/m-marini/fredy/releases/download/v2.0.0/fredy-swing-2.0.0-bin.zip)
 * [`fredy-swing-1.1.1-bin.tar.gz`](https://raw.github.com/m-marini/fredy/master/fredy-swing/downloads/fredy-swing-1.1.1-bin.tar.gz)
 * [`fredy-swing-1.1.1-bin.zip`](https://raw.github.com/m-marini/fredy/master/fredy-swing/downloads/fredy-swing-1.1.1-bin.zip)
 
