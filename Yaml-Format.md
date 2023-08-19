@@ -188,7 +188,7 @@ Attributes:
 
 The `iff` operator performs the logical 'if and only if' operation on the two expressions then returns true only if the two expressions have the same value.
 
-In fuzzy logic it returns the maximum value of the expressions `y = 1 - |a - b|`
+In fuzzy logic it returns `y = 1 - |a - b|`
 
 E.g.
 
@@ -210,14 +210,14 @@ Attributes:
 - `expression1`: first expression
 - `expression2`: second expression
 
-The `implies` operator performs the logical 'implies' operation on the two expressions then returns true only if the two expressions have the same value.
+The `implies` operator performs the logical 'implies' operation on the two expressions then returns false only if the first expressions is true and the second expression is false.
 
-In fuzzy logic it returns the maximum value of the expressions `y = 1 - |a - b|`
+In fuzzy logic it returns `y = min(1 - a + b, 1)`
 
 E.g.
 
 ```yaml
-type: iff
+type: implies
 expression1:
   - type: predicate
     id: is-mammal
