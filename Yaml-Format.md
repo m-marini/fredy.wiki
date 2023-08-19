@@ -178,7 +178,6 @@ expressions:
     id: is-carnivorous
 ```
 
-
 ## Iff Node
 
 Attributes:
@@ -188,6 +187,30 @@ Attributes:
 - `expression2`: second expression
 
 The `iff` operator performs the logical 'if and only if' operation on the two expressions then returns true only if the two expressions have the same value.
+
+In fuzzy logic it returns the maximum value of the expressions `y = 1 - |a - b|`
+
+E.g.
+
+```yaml
+type: iff
+expression1:
+  - type: predicate
+    id: is-mammal
+expression2:
+  - type: predicate
+    id: is-carnivorous
+```
+
+## Implies Node
+
+Attributes:
+
+- `type`: `implies`
+- `expression1`: first expression
+- `expression2`: second expression
+
+The `implies` operator performs the logical 'implies' operation on the two expressions then returns true only if the two expressions have the same value.
 
 In fuzzy logic it returns the maximum value of the expressions `y = 1 - |a - b|`
 
