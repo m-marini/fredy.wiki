@@ -6,4 +6,4 @@ The inference engine uses assertions based on fuzzy logic to determine the value
 
 The model is loaded defined in yaml file whose format is described on page [Yaml Format](Yaml-Format)
 
-The application installable file are available in [[Downloads|Downloads]]
+The application installable file are available in [Downloads](Downloads)
