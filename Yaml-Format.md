@@ -66,3 +66,20 @@ E.g.
 type: predicate
 id: is-mammal
 ```
+
+## Not Node
+
+Attributes:
+
+- `type`: `not`
+- `expression`: the node expression
+
+The `not` operator returns the negation of the operand `(1 - x)`
+
+E.g.
+```yaml
+type: not
+expression:
+  type: predicate
+  id: is-mammal
+```
