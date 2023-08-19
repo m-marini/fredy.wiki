@@ -10,7 +10,9 @@ The roots of the global tree are the hypotheses of the model, the leaves instead
 
 The model is composed of an object whose properties are the assertions.
 
-The assertion has an expression property defined by a fuzzy logic operator.
+The assertion has an expression property defined by a fuzzy logic tree.
+
+fuzzy logic tree nodes have the main `type` property which determines the type of operator and characteristic properties of each operator.
 
 ## Example
 
@@ -51,3 +53,16 @@ is-predatory:
 
 ## Predicate Node
 
+Attributes:
+
+- `type`: `predicate`
+- `id`: the predicate identifier
+
+If the predicate is an axiom the value is required by the human operator.
+Otherwise the value is calculated by applying the model assertion.
+
+E.g.
+```yaml
+type: predicate
+id: is-mammal
+```
