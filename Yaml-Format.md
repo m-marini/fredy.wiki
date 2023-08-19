@@ -10,3 +10,32 @@ Expressions are represented by a tree whose nodes are the basic operators of fuz
 
 The roots of the global tree are the hypotheses of the model, the leaves instead are the axioms while the intermediate nodes are the partial inferences.
 
+The model is composed of an object whose properties are the assertions:
+
+```yaml
+tiger:
+  expression:
+    type: and
+    expressions:
+      - type: predicate
+        id: is-predatory
+      - type: predicate
+        id: has-strips
+cheetah:
+  expression:
+    type: and
+    expressions:
+      - type: predicate
+        id: is-predatory
+      - type: predicate
+        id: is-speckled
+is-predatory:
+  expression:
+    type: and
+    expressions:
+      - type: predicate
+        id: is-mammal
+      - type: predicate
+        id: is-carnivorous
+
+```
