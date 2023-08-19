@@ -10,7 +10,18 @@ Expressions are represented by a tree whose nodes are the basic operators of fuz
 
 The roots of the global tree are the hypotheses of the model, the leaves instead are the axioms while the intermediate nodes are the partial inferences.
 
-The model is composed of an object whose properties are the assertions:
+The model is composed of an object whose properties are the assertions.
+
+The assertion has an expression property defined by a fuzzy logic operator.
+
+## Example
+
+Below is an example with two hypothesis: `tiger`, `cheetah`
+
+One partial inference: `is-predatory`
+
+Four axioms: `has-strips`, `is-speckled`, `is-mammal`, `is-carnivorous`
+
 
 ```yaml
 tiger:
