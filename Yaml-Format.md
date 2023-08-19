@@ -226,3 +226,51 @@ expression2:
     id: is-carnivorous
 ```
 
+## IsParadox Node
+
+Attributes:
+
+- `type`: `isParadox`
+- `assertion`: the assertion expression
+- `negation`: the negation expression
+
+The `isParadox` operator computes the paradox truth value between the assertion expression and negation expression then returns true when both the expression are true.
+
+In fuzzy logic it returns `y = max(0, a + b - 1)`
+
+E.g.
+
+```yaml
+type: isParadox
+assertion:
+  - type: predicate
+    id: is-mammal
+negation:
+  - type: predicate
+    id: is-carnivorous
+```
+
+## IsCertain Node
+
+Attributes:
+
+- `type`: `isCertain`
+- `assertion`: the assertion expression
+- `negation`: the negation expression
+
+The `isCertain` operator computes the certain truth value between the assertion expression and negation expression then returns true when the assrtion is opposite the negation.
+
+In fuzzy logic it returns `y = max(0, 1 - abs(1 - a - b))`
+
+E.g.
+
+```yaml
+type: isParadox
+assertion:
+  - type: predicate
+    id: is-mammal
+negation:
+  - type: predicate
+    id: is-carnivorous
+```
+
