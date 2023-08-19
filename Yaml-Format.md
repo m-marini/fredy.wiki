@@ -265,7 +265,31 @@ In fuzzy logic it returns `y = max(0, 1 - abs(1 - a - b))`
 E.g.
 
 ```yaml
-type: isParadox
+type: isCertain
+assertion:
+  - type: predicate
+    id: is-mammal
+negation:
+  - type: predicate
+    id: is-carnivorous
+```
+
+## isTrue Node
+
+Attributes:
+
+- `type`: `isTrue`
+- `assertion`: the assertion expression
+- `negation`: the negation expression
+
+The `isTrue` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is true and the negationis false.
+
+In fuzzy logic it returns `y = min(a, 1 - b)`
+
+E.g.
+
+```yaml
+type: isTrue
 assertion:
   - type: predicate
     id: is-mammal
