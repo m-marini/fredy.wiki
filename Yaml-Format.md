@@ -108,7 +108,7 @@ Attributes:
 - `type`: `somewhat`
 - `expression`: the node expression
 
-The `somewhat` operator is a hedges that modifies the truth value reinforcing the somewht true values `y = sqrt(x)`.
+The `somewhat` operator is a hedges that modifies the truth value reinforcing the somewhat true values `y = sqrt(x)`.
 
 E.g.
 ```yaml
