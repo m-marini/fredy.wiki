@@ -118,3 +118,41 @@ expression:
   id: is-mammal
 ```
 
+
+## Very Node
+
+Attributes:
+
+- `type`: `very`
+- `expression`: the node expression
+
+The `very` operator is a hedges that modifies the truth value reinforcing the very true values `y = x^2`.
+
+E.g.
+```yaml
+type: very
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## And Node
+
+Attributes:
+
+- `type`: `and`
+- `expressions`: list of expression
+
+The operator `and` performs the operation of logical intersection of the expressions returning true when all the expressions are true.
+In fuzzy logic it returns the minimum value of the expressions `y = min(x1, x2, ...)`
+
+E.g.
+```yaml
+type: and
+expressions:
+  - type: predicate
+    id: is-mammal
+  - type: predicate
+    id: is-carnivorous
+```
+
