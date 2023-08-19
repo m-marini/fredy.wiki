@@ -144,11 +144,35 @@ Attributes:
 - `expressions`: list of expression
 
 The operator `and` performs the operation of logical intersection of the expressions returning true when all the expressions are true.
+
 In fuzzy logic it returns the minimum value of the expressions `y = min(x1, x2, ...)`
 
 E.g.
 ```yaml
 type: and
+expressions:
+  - type: predicate
+    id: is-mammal
+  - type: predicate
+    id: is-carnivorous
+```
+`
+
+## Or Node
+
+Attributes:
+
+- `type`: `or`
+- `expressions`: list of expression
+
+The operator `or` performs the operation of logical union of the expressions returning false when all the expressions are false.
+
+In fuzzy logic it returns the maximum value of the expressions `y = max(x1, x2, ...)`
+
+E.g.
+
+```yaml
+type: or
 expressions:
   - type: predicate
     id: is-mammal
