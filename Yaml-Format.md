@@ -1,4 +1,19 @@
-The file describes the inferential model.
+The file describes the inferential model and predicate i18n translations.
+
+```yaml
+---
+version: "0.1"
+model:
+  assertions:
+    ...
+languages:
+  default:
+    ...
+  it:
+    ...
+  fr:
+    ...
+```
 
 The model consists of a list of assertions whose value is a fuzzy logic expression.
 
@@ -12,7 +27,7 @@ The model is composed of an object whose properties are the assertions.
 
 The assertion has an expression property defined by a fuzzy logic tree.
 
-fuzzy logic tree nodes have the main `type` property which determines the type of operator and characteristic properties of each operator.
+Fuzzy logic tree nodes have the main `type` property which determines the type of operator and characteristic properties of each operator.
 
 ## Example
 
@@ -24,31 +39,42 @@ Four axioms: `has-strips`, `is-speckled`, `is-mammal`, `is-carnivorous`
 
 
 ```yaml
-tiger:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-predatory
-      - type: predicate
-        id: has-strips
-cheetah:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-predatory
-      - type: predicate
-        id: is-speckled
-is-predatory:
-  expression:
-    type: and
-    expressions:
-      - type: predicate
-        id: is-mammal
-      - type: predicate
-        id: is-carnivorous
-
+model:
+  tiger:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-predatory
+        - type: predicate
+          id: has-strips
+  cheetah:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-predatory
+        - type: predicate
+          id: is-speckled
+  is-predatory:
+    expression:
+      type: and
+      expressions:
+        - type: predicate
+          id: is-mammal
+        - type: predicate
+          id: is-carnivorous
+language:
+  default:
+    is-carnivorous: "The animal is carnivorous"
+    is-mamal: "The animal is a mamal"
+    is-carnivorous: "The animal is carnivorous"
+    is-predatory: "The animal is predatory"
+    is-speckled: "The animal is speckled"
+    is-speckled: "The animal is speckled"
+    has-strips: "The animal has strips"
+    cheetah: "The animal is a cheetah"
+    tiger: "The animal is a tiger"
 ```
 
 ## Predicate Node
@@ -118,18 +144,52 @@ expression:
   id: is-mammal
 ```
 
-## Very Node
+## isCertain Node
 
 Attributes:
 
-- `type`: `very`
+- `type`: `isCertain`
 - `expression`: the node expression
 
-The `very` operator is a hedges that modifies the truth value reinforcing the very true values `y = x^2`.
+The `isCertain` operator is a hedges that modifies the truth value reinforcing false and true `y = |1 - a * 2)|`.
 
 E.g.
 ```yaml
-type: very
+type: isCertain
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## isCertainTrue Node
+
+Attributes:
+
+- `type`: `isCertainTrue`
+- `expression`: the node expression
+
+The `isCertainTrue` operator is a hedges that modifies the truth value reinforcing true `y = max(0, a * 2 - 1)`.
+
+E.g.
+```yaml
+type: isCertainTrue
+expression:
+  type: predicate
+  id: is-mammal
+```
+
+## isCertainFalse Node
+
+Attributes:
+
+- `type`: `isCertainFalse`
+- `expression`: the node expression
+
+The `isCertainFalse` operator is a hedges that modifies the truth value reinforcing false `y = max(0, 1 - a * 2)`.
+
+E.g.
+```yaml
+type: isCertainFalse
 expression:
   type: predicate
   id: is-mammal
@@ -178,26 +238,48 @@ expressions:
     id: is-carnivorous
 ```
 
+## Xor Node
+
+Attributes:
+
+- `type`: `xor`
+- `expressions`: list of expression
+
+The operator `xor` performs the operation of logical exclusive disjunction of the expressions returning false when all the expressions are false.
+
+In fuzzy logic it returns the maximum value of the single expression truth `y = max(min(x1, 1-x2, ..., 1-xn), min(1-x1, x2, ..., 1-xn), ..., min(1-x1, 1-x2, ..., xn))`
+
+E.g.
+
+```yaml
+type: xor
+expressions:
+  - type: predicate
+    id: is-mammal
+  - type: predicate
+    id: is-carnivorous
+```
+
 ## Iff Node
 
 Attributes:
 
 - `type`: `iff`
-- `expression1`: first expression
-- `expression2`: second expression
+- `antecedent`: antecedent expression
+- `consequent`: consequent expression
 
 The `iff` operator performs the logical 'if and only if' operation on the two expressions then returns true only if the two expressions have the same value.
 
-In fuzzy logic it returns `y = 1 - |a - b|`
+In fuzzy logic it returns `y = max(min(x, y), min(1-x, 1-y))`
 
 E.g.
 
 ```yaml
 type: iff
-expression1:
+antecedent:
   - type: predicate
     id: is-mammal
-expression2:
+consequent:
   - type: predicate
     id: is-carnivorous
 ```
@@ -207,65 +289,65 @@ expression2:
 Attributes:
 
 - `type`: `implies`
-- `expression1`: first expression
-- `expression2`: second expression
+- `antecedent`: antecedent expression
+- `consequent`: consequent expression
 
 The `implies` operator performs the logical 'implies' operation on the two expressions then returns false only if the first expressions is true and the second expression is false.
 
-In fuzzy logic it returns `y = min(1 - a + b, 1)`
+In fuzzy logic it returns `y = max(1-a, b)`
 
 E.g.
 
 ```yaml
 type: implies
-expression1:
+antecedent:
   - type: predicate
     id: is-mammal
-expression2:
+consequent:
   - type: predicate
     id: is-carnivorous
 ```
 
-## IsParadox Node
+## IsAntinomy Node
 
 Attributes:
 
-- `type`: `isParadox`
+- `type`: `isAntinomy`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isParadox` operator computes the paradox truth value between the assertion expression and negation expression then returns true when both the expression are true.
+The `isAntinomy` operator computes the antinomy truth value between the assertion expression and negation expression then returns true when both the expression are true.
 
 In fuzzy logic it returns `y = max(0, a + b - 1)`
 
 E.g.
 
 ```yaml
-type: isParadox
+type: isAntinomy
 assertion:
   - type: predicate
     id: is-mammal
 negation:
   - type: predicate
-    id: is-carnivorous
+    id: is-bird
 ```
 
-## IsCertain Node
+## Certainty Node
 
 Attributes:
 
-- `type`: `isCertain`
+- `type`: `certainty`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isCertain` operator computes the certain truth value between the assertion expression and negation expression then returns true when the assrtion is opposite the negation.
+The `certainty` operator computes the certainty truth value between the assertion expression and negation expression then returns true when the assertion is opposite the negation.
 
-In fuzzy logic it returns `y = max(0, 1 - abs(1 - a - b))`
+In fuzzy logic it returns `y = max(min(assertion, 1 - negation), min(1 - assertion, negation))`
 
 E.g.
 
 ```yaml
-type: isCertain
+type: certainty
 assertion:
   - type: predicate
     id: is-mammal
@@ -274,22 +356,46 @@ negation:
     id: is-carnivorous
 ```
 
-## isTrue Node
+## Truth Node
 
 Attributes:
 
-- `type`: `isTrue`
+- `type`: `truth`
 - `assertion`: the assertion expression
 - `negation`: the negation expression
 
-The `isTrue` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is true and the negationis false.
+The `truth` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is true and the negation is false.
 
 In fuzzy logic it returns `y = min(a, 1 - b)`
 
 E.g.
 
 ```yaml
-type: isTrue
+type: truth
+assertion:
+  - type: predicate
+    id: is-mammal
+negation:
+  - type: predicate
+    id: is-carnivorous
+```
+
+## Falsity Node
+
+Attributes:
+
+- `type`: `falsity`
+- `assertion`: the assertion expression
+- `negation`: the negation expression
+
+The `truth` operator computes the truth value between the assertion expression and negation expression then returns true when the assertion is false and the negation is true.
+
+In fuzzy logic it returns `y = min(1 - a, b)`
+
+E.g.
+
+```yaml
+type: falsity
 assertion:
   - type: predicate
     id: is-mammal
